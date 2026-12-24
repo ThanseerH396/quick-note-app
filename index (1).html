@@ -1,0 +1,550 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Quick Note Application</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef3f8;
+            margin: 0;
+            padding: 30px 15px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px #0002;
+        }
+
+        h1 {
+            text-align: center;
+            color: #2563a6;
+        }
+
+        textarea {
+            width: 100%;
+            height: 120px;
+            padding: 12px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            margin-top: 12px;
+            background: #2563a6;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #174b80;
+        }
+
+        .note {
+            background: #f3f7fc;
+            padding: 15px;
+            margin-top: 12px;
+            border-radius: 8px;
+            overflow-wrap: anywhere;
+        }
+
+        .date {
+            color: #777;
+            font-size: 12px;
+            margin-top: 8px;
+        }
+
+        #message {
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>📝 Quick Note App</h1>
+
+    <textarea id="noteText"
+        placeholder="Write your note here..."></textarea>
+
+    <button onclick="saveNote()">Save Note</button>
+
+    <p id="message"></p>
+
+    <h2>My Saved Notes</h2>
+
+    <div id="notesList"></div>
+
+</div>
+
+<script>
+
+async function loadNotes() {
+
+    const response = await fetch("/notes");
+    const notes = await response.json();
+
+    const list = document.getElementById("notesList");
+    list.innerHTML = "";
+
+    notes.forEach(note => {
+
+        const div = document.createElement("div");
+        div.className = "note";
+
+        const content = document.createElement("div");
+        content.textContent = note.text;
+
+        const date = document.createElement("div");
+        date.className = "date";
+        date.textContent = note.created_at;
+
+        div.appendChild(content);
+        div.appendChild(date);
+
+        list.appendChild(div);
+
+    });
+}
+
+async function saveNote() {
+
+    const input = document.getElementById("noteText");
+    const message = document.getElementById("message");
+
+    const text = input.value.trim();
+
+    if (!text) {
+        message.textContent = "Please enter a note!";
+        message.style.color = "red";
+        return;
+    }
+
+    try {
+
+        const response = await fetch("/notes", {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+                text: text
+            })
+
+        });
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Quick Note Application</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef3f8;
+            margin: 0;
+            padding: 30px 15px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px #0002;
+        }
+
+        h1 {
+            text-align: center;
+            color: #2563a6;
+        }
+
+        textarea {
+            width: 100%;
+            height: 120px;
+            padding: 12px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            margin-top: 12px;
+            background: #2563a6;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #174b80;
+        }
+
+        .note {
+            background: #f3f7fc;
+            padding: 15px;
+            margin-top: 12px;
+            border-radius: 8px;
+            overflow-wrap: anywhere;
+        }
+
+        .date {
+            color: #777;
+            font-size: 12px;
+            margin-top: 8px;
+        }
+
+        #message {
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>📝 Quick Note App</h1>
+
+    <textarea id="noteText"
+        placeholder="Write your note here..."></textarea>
+
+    <button onclick="saveNote()">Save Note</button>
+
+    <p id="message"></p>
+
+    <h2>My Saved Notes</h2>
+
+    <div id="notesList"></div>
+
+</div>
+
+<script>
+
+async function loadNotes() {
+
+    const response = await fetch("/notes");
+    const notes = await response.json();
+
+    const list = document.getElementById("notesList");
+    list.innerHTML = "";
+
+    notes.forEach(note => {
+
+        const div = document.createElement("div");
+        div.className = "note";
+
+        const content = document.createElement("div");
+        content.textContent = note.text;
+
+        const date = document.createElement("div");
+        date.className = "date";
+        date.textContent = note.created_at;
+
+        div.appendChild(content);
+        div.appendChild(date);
+
+        list.appendChild(div);
+
+    });
+}
+
+async function saveNote() {
+
+    const input = document.getElementById("noteText");
+    const message = document.getElementById("message");
+
+    const text = input.value.trim();
+
+    if (!text) {
+        message.textContent = "Please enter a note!";
+        message.style.color = "red";
+        return;
+    }
+
+    try {
+
+        const response = await fetch("/notes", {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+                text: text
+            })
+
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            message.textContent = result.error;
+            message.style.color = "red";
+            return;
+        }
+
+        input.value = "";
+
+        message.textContent = "Note saved successfully!";
+        message.style.color = "green";
+
+        await loadNotes();
+
+    } catch (error) {
+
+        message.textContent = "Something went wrong!";
+        message.style.color = "red";
+
+    }
+}
+
+loadNotes();
+
+</script>
+
+</body>
+</html>
+        const result = await response.json();
+
+        if (!response.ok) {
+            message.textContent = result.error;
+            message.style.color = "red";
+            return;
+        }
+
+        input.value = "";
+
+        message.textContent = "Note saved successfully!";
+        message.style.color = "green";
+
+        await loadNotes();
+
+    } catch (error) {
+
+        message.textContent = "Something went wrong!";
+        message.style.color = "red";
+
+    }
+}
+
+loadNotes();
+
+</script>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Quick Note Application</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef3f8;
+            margin: 0;
+            padding: 30px 15px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px #0002;
+        }
+
+        h1 {
+            text-align: center;
+            color: #2563a6;
+        }
+
+        textarea {
+            width: 100%;
+            height: 120px;
+            padding: 12px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            margin-top: 12px;
+            background: #2563a6;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #174b80;
+        }
+
+        .note {
+            background: #f3f7fc;
+            padding: 15px;
+            margin-top: 12px;
+            border-radius: 8px;
+            overflow-wrap: anywhere;
+        }
+
+        .date {
+            color: #777;
+            font-size: 12px;
+            margin-top: 8px;
+        }
+
+        #message {
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>📝 Quick Note App</h1>
+
+    <textarea id="noteText"
+        placeholder="Write your note here..."></textarea>
+
+    <button onclick="saveNote()">Save Note</button>
+
+    <p id="message"></p>
+
+    <h2>My Saved Notes</h2>
+
+    <div id="notesList"></div>
+
+</div>
+
+<script>
+
+async function loadNotes() {
+
+    const response = await fetch("/notes");
+    const notes = await response.json();
+
+    const list = document.getElementById("notesList");
+    list.innerHTML = "";
+
+    notes.forEach(note => {
+
+        const div = document.createElement("div");
+        div.className = "note";
+
+        const content = document.createElement("div");
+        content.textContent = note.text;
+
+        const date = document.createElement("div");
+        date.className = "date";
+        date.textContent = note.created_at;
+
+        div.appendChild(content);
+        div.appendChild(date);
+
+        list.appendChild(div);
+
+    });
+}
+
+async function saveNote() {
+
+    const input = document.getElementById("noteText");
+    const message = document.getElementById("message");
+
+    const text = input.value.trim();
+
+    if (!text) {
+        message.textContent = "Please enter a note!";
+        message.style.color = "red";
+        return;
+    }
+
+    try {
+
+        const response = await fetch("/notes", {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+                text: text
+            })
+
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            message.textContent = result.error;
+            message.style.color = "red";
+            return;
+        }
+
+        input.value = "";
+
+        message.textContent = "Note saved successfully!";
+        message.style.color = "green";
+
+        await loadNotes();
+
+    } catch (error) {
+
+        message.textContent = "Something went wrong!";
+        message.style.color = "red";
+
+    }
+}
+
+loadNotes();
+
+</script>
+
+</body>
+</html>
